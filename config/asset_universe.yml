@@ -1,0 +1,761 @@
+base_currency: GBP
+assets:
+  - asset_id: XLK_US
+    ticker: XLK
+    ticker_yahoo: XLK
+    name: Technology Select Sector SPDR
+    isin: US81369Y8030
+    exchange: NYSEARCA
+    vehicle_type: etf
+    listing_currency: USD
+    base_region: US
+    base_country: US
+    sector: Technology
+    broad_bucket: sector
+    benchmark_symbol: SPY
+    hedged_flag: false
+    active_flag: true
+    start_date: 1998-12-16
+    end_date:
+    notes: US sector ETF
+  - asset_id: XLF_US
+    ticker: XLF
+    ticker_yahoo: XLF
+    name: Financial Select Sector SPDR
+    isin: US81369Y6059
+    exchange: NYSEARCA
+    vehicle_type: etf
+    listing_currency: USD
+    base_region: US
+    base_country: US
+    sector: Financials
+    broad_bucket: sector
+    benchmark_symbol: SPY
+    hedged_flag: false
+    active_flag: true
+    start_date: 1998-12-16
+    end_date:
+    notes: US sector ETF
+  - asset_id: XLI_US
+    ticker: XLI
+    ticker_yahoo: XLI
+    name: Industrial Select Sector SPDR
+    isin: US81369Y7040
+    exchange: NYSEARCA
+    vehicle_type: etf
+    listing_currency: USD
+    base_region: US
+    base_country: US
+    sector: Industrials
+    broad_bucket: sector
+    benchmark_symbol: SPY
+    hedged_flag: false
+    active_flag: true
+    start_date: 1998-12-16
+    end_date:
+    notes: US sector ETF
+  - asset_id: XLY_US
+    ticker: XLY
+    ticker_yahoo: XLY
+    name: Consumer Discretionary Select Sector SPDR
+    isin: US81369Y4070
+    exchange: NYSEARCA
+    vehicle_type: etf
+    listing_currency: USD
+    base_region: US
+    base_country: US
+    sector: Consumer Discretionary
+    broad_bucket: sector
+    benchmark_symbol: SPY
+    hedged_flag: false
+    active_flag: true
+    start_date: 1998-12-16
+    end_date:
+    notes: US sector ETF
+  - asset_id: XLP_US
+    ticker: XLP
+    ticker_yahoo: XLP
+    name: Consumer Staples Select Sector SPDR
+    isin: US81369Y3080
+    exchange: NYSEARCA
+    vehicle_type: etf
+    listing_currency: USD
+    base_region: US
+    base_country: US
+    sector: Consumer Staples
+    broad_bucket: sector
+    benchmark_symbol: SPY
+    hedged_flag: false
+    active_flag: true
+    start_date: 1998-12-16
+    end_date:
+    notes: US sector ETF
+  - asset_id: XLV_US
+    ticker: XLV
+    ticker_yahoo: XLV
+    name: Health Care Select Sector SPDR
+    isin: US81369Y2090
+    exchange: NYSEARCA
+    vehicle_type: etf
+    listing_currency: USD
+    base_region: US
+    base_country: US
+    sector: Health Care
+    broad_bucket: sector
+    benchmark_symbol: SPY
+    hedged_flag: false
+    active_flag: true
+    start_date: 1998-12-16
+    end_date:
+    notes: US sector ETF
+  - asset_id: XLE_US
+    ticker: XLE
+    ticker_yahoo: XLE
+    name: Energy Select Sector SPDR
+    isin: US81369Y5069
+    exchange: NYSEARCA
+    vehicle_type: etf
+    listing_currency: USD
+    base_region: US
+    base_country: US
+    sector: Energy
+    broad_bucket: sector
+    benchmark_symbol: SPY
+    hedged_flag: false
+    active_flag: true
+    start_date: 1998-12-16
+    end_date:
+    notes: US sector ETF
+  - asset_id: XLB_US
+    ticker: XLB
+    ticker_yahoo: XLB
+    name: Materials Select Sector SPDR
+    isin: US81369Y1001
+    exchange: NYSEARCA
+    vehicle_type: etf
+    listing_currency: USD
+    base_region: US
+    base_country: US
+    sector: Materials
+    broad_bucket: sector
+    benchmark_symbol: SPY
+    hedged_flag: false
+    active_flag: true
+    start_date: 1998-12-16
+    end_date:
+    notes: US sector ETF
+  - asset_id: XLU_US
+    ticker: XLU
+    ticker_yahoo: XLU
+    name: Utilities Select Sector SPDR
+    isin: US81369Y8865
+    exchange: NYSEARCA
+    vehicle_type: etf
+    listing_currency: USD
+    base_region: US
+    base_country: US
+    sector: Utilities
+    broad_bucket: sector
+    benchmark_symbol: SPY
+    hedged_flag: false
+    active_flag: true
+    start_date: 1998-12-16
+    end_date:
+    notes: US sector ETF
+  - asset_id: XLC_US
+    ticker: XLC
+    ticker_yahoo: XLC
+    name: Communication Services Select Sector SPDR
+    isin: US81369Y8600
+    exchange: NYSEARCA
+    vehicle_type: etf
+    listing_currency: USD
+    base_region: US
+    base_country: US
+    sector: Communication Services
+    broad_bucket: sector
+    benchmark_symbol: SPY
+    hedged_flag: false
+    active_flag: true
+    start_date: 2018-06-18
+    end_date:
+    notes: US sector ETF
+  - asset_id: XLRE_US
+    ticker: XLRE
+    ticker_yahoo: XLRE
+    name: Real Estate Select Sector SPDR
+    isin: US81369Y8600
+    exchange: NYSEARCA
+    vehicle_type: etf
+    listing_currency: USD
+    base_region: US
+    base_country: US
+    sector: Real Estate
+    broad_bucket: sector
+    benchmark_symbol: SPY
+    hedged_flag: false
+    active_flag: true
+    start_date: 2015-10-07
+    end_date:
+    notes: US sector ETF
+  - asset_id: EWU_UK
+    ticker: EWU
+    ticker_yahoo: EWU
+    name: iShares MSCI United Kingdom ETF
+    isin: US4642866997
+    exchange: NYSEARCA
+    vehicle_type: etf
+    listing_currency: USD
+    base_region: UK
+    base_country: GB
+    sector: Broad Equity
+    broad_bucket: country
+    benchmark_symbol: EWU
+    hedged_flag: false
+    active_flag: true
+    start_date: 1996-03-18
+    end_date:
+    notes: UK country exposure
+  - asset_id: VGK_EU
+    ticker: VGK
+    ticker_yahoo: VGK
+    name: Vanguard FTSE Europe ETF
+    isin: US9220428745
+    exchange: NYSEARCA
+    vehicle_type: etf
+    listing_currency: USD
+    base_region: EUROPE
+    base_country: EU
+    sector: Broad Equity
+    broad_bucket: region
+    benchmark_symbol: VGK
+    hedged_flag: false
+    active_flag: true
+    start_date: 2005-03-10
+    end_date:
+    notes: Europe regional exposure
+  - asset_id: EWG_DE
+    ticker: EWG
+    ticker_yahoo: EWG
+    name: iShares MSCI Germany ETF
+    isin: US4642868068
+    exchange: NYSEARCA
+    vehicle_type: etf
+    listing_currency: USD
+    base_region: EUROPE
+    base_country: DE
+    sector: Broad Equity
+    broad_bucket: country
+    benchmark_symbol: EWG
+    hedged_flag: false
+    active_flag: true
+    start_date: 1996-03-18
+    end_date:
+    notes: Germany country exposure
+  - asset_id: EWQ_FR
+    ticker: EWQ
+    ticker_yahoo: EWQ
+    name: iShares MSCI France ETF
+    isin: US4642867078
+    exchange: NYSEARCA
+    vehicle_type: etf
+    listing_currency: USD
+    base_region: EUROPE
+    base_country: FR
+    sector: Broad Equity
+    broad_bucket: country
+    benchmark_symbol: EWQ
+    hedged_flag: false
+    active_flag: true
+    start_date: 1996-03-18
+    end_date:
+    notes: France country exposure
+  - asset_id: EWI_IT
+    ticker: EWI
+    ticker_yahoo: EWI
+    name: iShares MSCI Italy ETF
+    isin: US4642867318
+    exchange: NYSEARCA
+    vehicle_type: etf
+    listing_currency: USD
+    base_region: EUROPE
+    base_country: IT
+    sector: Broad Equity
+    broad_bucket: country
+    benchmark_symbol: EWI
+    hedged_flag: false
+    active_flag: true
+    start_date: 1996-03-18
+    end_date:
+    notes: Italy country exposure
+  - asset_id: EWP_ES
+    ticker: EWP
+    ticker_yahoo: EWP
+    name: iShares MSCI Spain ETF
+    isin: US4642867649
+    exchange: NYSEARCA
+    vehicle_type: etf
+    listing_currency: USD
+    base_region: EUROPE
+    base_country: ES
+    sector: Broad Equity
+    broad_bucket: country
+    benchmark_symbol: EWP
+    hedged_flag: false
+    active_flag: true
+    start_date: 1996-03-18
+    end_date:
+    notes: Spain country exposure
+  - asset_id: EWN_NL
+    ticker: EWN
+    ticker_yahoo: EWN
+    name: iShares MSCI Netherlands ETF
+    isin: US4642867565
+    exchange: NYSEARCA
+    vehicle_type: etf
+    listing_currency: USD
+    base_region: EUROPE
+    base_country: NL
+    sector: Broad Equity
+    broad_bucket: country
+    benchmark_symbol: EWN
+    hedged_flag: false
+    active_flag: true
+    start_date: 1996-03-18
+    end_date:
+    notes: Netherlands country exposure
+  - asset_id: EWL_CH
+    ticker: EWL
+    ticker_yahoo: EWL
+    name: iShares MSCI Switzerland ETF
+    isin: US4642867490
+    exchange: NYSEARCA
+    vehicle_type: etf
+    listing_currency: USD
+    base_region: EUROPE
+    base_country: CH
+    sector: Broad Equity
+    broad_bucket: country
+    benchmark_symbol: EWL
+    hedged_flag: false
+    active_flag: true
+    start_date: 1996-03-18
+    end_date:
+    notes: Switzerland country exposure
+  # US size and style diversification
+  - asset_id: VB_US
+    ticker: VB
+    ticker_yahoo: VB
+    name: Vanguard Small-Cap ETF
+    isin: US9220428379
+    exchange: NYSEARCA
+    vehicle_type: etf
+    listing_currency: USD
+    base_region: US
+    base_country: US
+    sector: Multi-Cap
+    broad_bucket: sector
+    benchmark_symbol: VB
+    hedged_flag: false
+    active_flag: true
+    start_date: 2004-01-26
+    end_date:
+    notes: US small-cap equity diversification
+  - asset_id: VO_US
+    ticker: VO
+    ticker_yahoo: VO
+    name: Vanguard Mid-Cap ETF
+    isin: US9220428262
+    exchange: NYSEARCA
+    vehicle_type: etf
+    listing_currency: USD
+    base_region: US
+    base_country: US
+    sector: Multi-Cap
+    broad_bucket: sector
+    benchmark_symbol: VO
+    hedged_flag: false
+    active_flag: true
+    start_date: 2004-01-26
+    end_date:
+    notes: US mid-cap equity diversification
+  - asset_id: QQQ_US
+    ticker: QQQ
+    ticker_yahoo: QQQ
+    name: Invesco QQQ Trust
+    isin: US4332591092
+    exchange: NYSEARCA
+    vehicle_type: etf
+    listing_currency: USD
+    base_region: US
+    base_country: US
+    sector: Technology
+    broad_bucket: sector
+    benchmark_symbol: QQQ
+    hedged_flag: false
+    active_flag: true
+    start_date: 1999-03-10
+    end_date:
+    notes: Nasdaq 100 tech-heavy index
+  - asset_id: SCHD_US
+    ticker: SCHD
+    ticker_yahoo: SCHD
+    name: Schwab US Dividend Equity ETF
+    isin: US8085247628
+    exchange: NYSEARCA
+    vehicle_type: etf
+    listing_currency: USD
+    base_region: US
+    base_country: US
+    sector: Multi-Sector Dividend
+    broad_bucket: sector
+    benchmark_symbol: SCHD
+    hedged_flag: false
+    active_flag: true
+    start_date: 2011-10-20
+    end_date:
+    notes: US dividend-focused strategy
+  - asset_id: TLT_US
+    ticker: TLT
+    ticker_yahoo: TLT
+    name: iShares 20+ Year Treasury Bond ETF
+    isin: US4642863926
+    exchange: NYSEARCA
+    vehicle_type: etf
+    listing_currency: USD
+    base_region: US
+    base_country: US
+    sector: Fixed Income
+    broad_bucket: sector
+    benchmark_symbol: TLT
+    hedged_flag: false
+    active_flag: true
+    start_date: 2002-07-22
+    end_date:
+    notes: Long-duration US bond exposure
+  - asset_id: LQD_US
+    ticker: LQD
+    ticker_yahoo: LQD
+    name: iShares Investment Grade Corporate Bond ETF
+    isin: US46434G6997
+    exchange: NYSEARCA
+    vehicle_type: etf
+    listing_currency: USD
+    base_region: US
+    base_country: US
+    sector: Fixed Income
+    broad_bucket: sector
+    benchmark_symbol: LQD
+    hedged_flag: false
+    active_flag: true
+    start_date: 2002-07-22
+    end_date:
+    notes: Investment grade corporate bonds
+  - asset_id: VNQ_US
+    ticker: VNQ
+    ticker_yahoo: VNQ
+    name: Vanguard Real Estate ETF
+    isin: US9229083632
+    exchange: NYSEARCA
+    vehicle_type: etf
+    listing_currency: USD
+    base_region: US
+    base_country: US
+    sector: Real Estate
+    broad_bucket: sector
+    benchmark_symbol: VNQ
+    hedged_flag: false
+    active_flag: true
+    start_date: 2004-01-22
+    end_date:
+    notes: Broader REIT exposure beyond XLRE sector
+  - asset_id: VGT_US
+    ticker: VGT
+    ticker_yahoo: VGT
+    name: Vanguard Information Technology ETF
+    isin: US9220428371
+    exchange: NYSEARCA
+    vehicle_type: etf
+    listing_currency: USD
+    base_region: US
+    base_country: US
+    sector: Technology
+    broad_bucket: sector
+    benchmark_symbol: VGT
+    hedged_flag: false
+    active_flag: true
+    start_date: 2004-01-26
+    end_date:
+    notes: Broader tech exposure alternative to XLK/QQQ
+  - asset_id: VHT_US
+    ticker: VHT
+    ticker_yahoo: VHT
+    name: Vanguard Healthcare ETF
+    isin: US9220428355
+    exchange: NYSEARCA
+    vehicle_type: etf
+    listing_currency: USD
+    base_region: US
+    base_country: US
+    sector: Health Care
+    broad_bucket: sector
+    benchmark_symbol: VHT
+    hedged_flag: false
+    active_flag: true
+    start_date: 2004-01-26
+    end_date:
+    notes: Broader healthcare exposure alternative to XLV
+  - asset_id: PBW_US
+    ticker: PBW
+    ticker_yahoo: PBW
+    name: Invesco Global Clean Energy ETF
+    isin: US46090E7037
+    exchange: NYSEARCA
+    vehicle_type: etf
+    listing_currency: USD
+    base_region: GLOBAL
+    base_country: US
+    sector: Energy
+    broad_bucket: sector
+    benchmark_symbol: PBW
+    hedged_flag: false
+    active_flag: true
+    start_date: 2005-06-28
+    end_date:
+    notes: Clean energy and renewable transition
+  - asset_id: ICLN_US
+    ticker: ICLN
+    ticker_yahoo: ICLN
+    name: iShares Global Clean Energy ETF
+    isin: US4642863863
+    exchange: NYSEARCA
+    vehicle_type: etf
+    listing_currency: USD
+    base_region: GLOBAL
+    base_country: US
+    sector: Energy
+    broad_bucket: sector
+    benchmark_symbol: ICLN
+    hedged_flag: false
+    active_flag: true
+    start_date: 2008-06-25
+    end_date:
+    notes: Global clean energy diversification
+  - asset_id: XLNX_US
+    ticker: XLNX
+    ticker_yahoo: XLNX
+    name: Vanguard Consumer Staples ETF
+    isin: US9220428306
+    exchange: NYSEARCA
+    vehicle_type: etf
+    listing_currency: USD
+    base_region: US
+    base_country: US
+    sector: Consumer Staples
+    broad_bucket: sector
+    benchmark_symbol: XLP
+    hedged_flag: false
+    active_flag: true
+    start_date: 2004-01-26
+    end_date:
+    notes: Defensive consumer staples alternative to XLP
+  - asset_id: VDC_US
+    ticker: VDC
+    ticker_yahoo: VDC
+    name: Vanguard Consumer Discretionary ETF
+    isin: US9220428298
+    exchange: NYSEARCA
+    vehicle_type: etf
+    listing_currency: USD
+    base_region: US
+    base_country: US
+    sector: Consumer Discretionary
+    broad_bucket: sector
+    benchmark_symbol: VDC
+    hedged_flag: false
+    active_flag: true
+    start_date: 2004-01-26
+    end_date:
+    notes: Cyclical consumer discretionary alternative to XLY
+  - asset_id: VFV_US
+    ticker: VFV
+    ticker_yahoo: VFV
+    name: Vanguard Financial ETF
+    isin: US9220428314
+    exchange: NYSEARCA
+    vehicle_type: etf
+    listing_currency: USD
+    base_region: US
+    base_country: US
+    sector: Financials
+    broad_bucket: sector
+    benchmark_symbol: VFV
+    hedged_flag: false
+    active_flag: true
+    start_date: 2004-01-26
+    end_date:
+    notes: Broader financials exposure alternative to XLF
+  - asset_id: VGM_US
+    ticker: VGM
+    ticker_yahoo: VGM
+    name: Vanguard Materials ETF
+    isin: US9220428330
+    exchange: NYSEARCA
+    vehicle_type: etf
+    listing_currency: USD
+    base_region: US
+    base_country: US
+    sector: Materials
+    broad_bucket: sector
+    benchmark_symbol: VGM
+    hedged_flag: false
+    active_flag: true
+    start_date: 2004-01-26
+    end_date:
+    notes: Broader materials exposure alternative to XLB
+  - asset_id: VIS_US
+    ticker: VIS
+    ticker_yahoo: VIS
+    name: Vanguard Industrials ETF
+    isin: US9220428322
+    exchange: NYSEARCA
+    vehicle_type: etf
+    listing_currency: USD
+    base_region: US
+    base_country: US
+    sector: Industrials
+    broad_bucket: sector
+    benchmark_symbol: VIS
+    hedged_flag: false
+    active_flag: true
+    start_date: 2004-01-26
+    end_date:
+    notes: Broader industrials exposure alternative to XLI
+  # International equity expansion
+  - asset_id: EWJ_JP
+    ticker: EWJ
+    ticker_yahoo: EWJ
+    name: iShares MSCI Japan ETF
+    isin: US4642863851
+    exchange: NYSEARCA
+    vehicle_type: etf
+    listing_currency: USD
+    base_region: ASIA_PAC
+    base_country: JP
+    sector: Broad Equity
+    broad_bucket: country
+    benchmark_symbol: EWJ
+    hedged_flag: false
+    active_flag: true
+    start_date: 1996-03-18
+    end_date:
+    notes: Japan country exposure
+  - asset_id: EWC_CA
+    ticker: EWC
+    ticker_yahoo: EWC
+    name: iShares MSCI Canada ETF
+    isin: US4642863777
+    exchange: NYSEARCA
+    vehicle_type: etf
+    listing_currency: USD
+    base_region: NORTH_AMERICA
+    base_country: CA
+    sector: Broad Equity
+    broad_bucket: country
+    benchmark_symbol: EWC
+    hedged_flag: false
+    active_flag: true
+    start_date: 1996-03-18
+    end_date:
+    notes: Canada country exposure
+  - asset_id: EEM_EM
+    ticker: EEM
+    ticker_yahoo: EEM
+    name: iShares MSCI Emerging Markets ETF
+    isin: US4642863844
+    exchange: NYSEARCA
+    vehicle_type: etf
+    listing_currency: USD
+    base_region: EMERGING
+    base_country: EM
+    sector: Broad Equity
+    broad_bucket: region
+    benchmark_symbol: EEM
+    hedged_flag: false
+    active_flag: true
+    start_date: 2003-07-21
+    end_date:
+    notes: Emerging markets broad exposure
+  # UK investment trusts diversification
+  - asset_id: BNKR_UK
+    ticker: BNKR
+    ticker_yahoo: BNKR.L
+    name: Bankers Investment Trust
+    isin: GB0005465119
+    exchange: LSE
+    vehicle_type: investment_trust
+    listing_currency: GBP
+    base_region: UK
+    base_country: GB
+    sector: Global Equity
+    broad_bucket: trust
+    benchmark_symbol: MSCI World
+    hedged_flag: false
+    active_flag: true
+    start_date: 1888-01-01
+    end_date:
+    notes: Long-established global equity trust
+  - asset_id: BEMU_UK
+    ticker: BEMU
+    ticker_yahoo: BEMU.L
+    name: British Empire Trust
+    isin: GB0000044886
+    exchange: LSE
+    vehicle_type: investment_trust
+    listing_currency: GBP
+    base_region: GLOBAL
+    base_country: GB
+    sector: Global Equity
+    broad_bucket: trust
+    benchmark_symbol: MSCI World
+    hedged_flag: false
+    active_flag: true
+    start_date: 1909-01-01
+    end_date:
+    notes: Historic global diversified trust
+  - asset_id: FCIT_UK
+    ticker: FCIT
+    ticker_yahoo: FCIT.L
+    name: F&C Investment Trust
+    isin: GB0003466074
+    exchange: LSE
+    vehicle_type: investment_trust
+    listing_currency: GBP
+    base_region: UK
+    base_country: GB
+    sector: Global Equity
+    broad_bucket: trust
+    benchmark_symbol: VWRL.L
+    hedged_flag: false
+    active_flag: true
+    start_date: 2000-01-01
+    end_date:
+    notes: Optional investment trust sleeve
+  - asset_id: CGT_UK
+    ticker: CGT
+    ticker_yahoo: CGT.L
+    name: Capital Gearing Trust
+    isin: GB0006703138
+    exchange: LSE
+    vehicle_type: investment_trust
+    listing_currency: GBP
+    base_region: UK
+    base_country: GB
+    sector: Absolute Return
+    broad_bucket: trust
+    benchmark_symbol: LIBOR+
+    hedged_flag: false
+    active_flag: true
+    start_date: 1999-01-01
+    end_date:
+    notes: Capital preservation and growth trust

@@ -1,0 +1,219 @@
+fred:
+  series:
+    # Real activity
+    - series_id: INDPRO
+      series_name: Industrial Production Index
+      frequency: monthly
+    - series_id: UNRATE
+      series_name: US Unemployment Rate
+      frequency: monthly
+    - series_id: PAYEMS
+      series_name: US Nonfarm Payrolls
+      frequency: monthly
+    - series_id: RSAFS
+      series_name: US Retail Sales
+      frequency: monthly
+    - series_id: GDPC1
+      series_name: US Real GDP
+      frequency: quarterly
+    - series_id: ICSA
+      series_name: Initial Jobless Claims (weekly)
+      frequency: weekly
+    - series_id: HOUST
+      series_name: Housing Starts
+      frequency: monthly
+    - series_id: PERMIT
+      series_name: Building Permits
+      frequency: monthly
+    # Inflation and prices
+    - series_id: CPIAUCSL
+      series_name: US CPI Headline
+      frequency: monthly
+    - series_id: CPILFESL
+      series_name: US CPI Core
+      frequency: monthly
+    - series_id: PPIACO
+      series_name: US PPI All Commodities
+      frequency: monthly
+    - series_id: PPILFE
+      series_name: US PPI Core
+      frequency: monthly
+    # Energy costs (primary measure)
+    - series_id: DCOILWTICO
+      series_name: WTI Crude Oil Price
+      frequency: daily
+    - series_id: DHHNGSP
+      series_name: Henry Hub Natural Gas Spot Price
+      frequency: daily
+    - series_id: GASDESW
+      series_name: US Gasoline Unleaded Regular Spot Price
+      frequency: weekly
+    - series_id: GASDIESL
+      series_name: US Diesel Fuel Spot Price
+      frequency: weekly
+    # Rates and spreads
+    - series_id: FEDFUNDS
+      series_name: US Effective Fed Funds
+      frequency: monthly
+    - series_id: TB3MS
+      series_name: US 3M T-Bill
+      frequency: monthly
+    - series_id: GS2
+      series_name: US 2Y Treasury
+      frequency: monthly
+    - series_id: GS10
+      series_name: US 10Y Treasury
+      frequency: monthly
+    # Credit spreads
+    - series_id: BAA
+      series_name: US Moody BAA
+      frequency: monthly
+    - series_id: AAA
+      series_name: US Moody AAA
+      frequency: monthly
+    - series_id: BAMLH0A0HYM2
+      series_name: ICE BofA High Yield OAS
+      frequency: daily
+    - series_id: BAMLH0A1HYBB
+      series_name: ICE BofA HY BB Spread
+      frequency: daily
+    # Financial conditions
+    - series_id: VIXCLS
+      series_name: VIX Volatility Index
+      frequency: daily
+    - series_id: MOVE
+      series_name: ICE BofA MOVE Bond Volatility Index
+      frequency: daily
+    # Consumer and Business Sentiment
+    - series_id: UMCSENT
+      series_name: US Consumer Sentiment Index
+      frequency: monthly
+    - series_id: MMNRNJ
+      series_name: ISM Manufacturing PMI
+      frequency: monthly
+
+eurostat:
+  datasets:
+    # Labour market
+    - series_id: une_rt_m
+      series_name: Unemployment Rate Monthly
+      filters:
+        geo: [EA20, EU27_2020, DE, FR, IT, ES, NL, BE, GB]
+        s_adj: SA
+        unit: PC_ACT
+    # Prices and inflation
+    - series_id: prc_hicp_manr
+      series_name: HICP Annual Rate Monthly
+      filters:
+        geo: [EA20, EU27_2020, DE, FR, IT, ES, NL, BE]
+        coicop: CP00
+        unit: RCH_A
+    - series_id: prc_hicp_manr_nrg
+      series_name: HICP Energy Annual Rate Monthly
+      filters:
+        geo: [EA20, EU27_2020, DE, FR, IT, ES, NL, BE]
+        coicop: NRG
+        unit: RCH_A
+    - series_id: prc_ppi_c
+      series_name: PPI All Commodities
+      filters:
+        geo: [EA20, EU27_2020, DE, FR, IT, ES, NL, BE]
+        unit: I15
+    # Production and activity
+    - series_id: sts_inpr_m
+      series_name: Industrial Production Monthly
+      filters:
+        geo: [EA20, DE, FR, IT, ES, NL, BE]
+        s_adj: SA
+        unit: I15
+    - series_id: sts_coa_q
+      series_name: Construction Output Quarterly
+      filters:
+        geo: [EA20, DE, FR, IT, ES, NL, BE]
+        s_adj: SA
+        unit: I15
+    # GDP and growth
+    - series_id: namq_10_gdp
+      series_name: GDP Volume Quarterly
+      filters:
+        geo: [EA20, DE, FR, IT, ES, NL, BE]
+        unit: CLV15_MEUR
+    # Retail trade
+    - series_id: sts_trtu_m
+      series_name: Retail Trade Volume Monthly
+      filters:
+        geo: [EA20, DE, FR, IT, ES, NL, BE]
+        s_adj: SA
+        unit: I15
+    # Business confidence
+    - series_id: bs_dsi_m
+      series_name: Consumer Confidence Indicator Monthly
+      filters:
+        geo: [EA20, EU27_2020, DE, FR, IT, ES, NL, BE]
+        unit: BAL
+
+ons:
+  # ONS endpoint pattern used by the downloader:
+  # https://api.beta.ons.gov.uk/v1/timeseries/{timeseries_id}/dataset/{dataset_id}/data
+  series:
+    # Inflation and prices
+    - series_id: UK_CPIH
+      series_name: UK CPIH Index (ONS)
+      dataset_id: mm23
+      timeseries_id: l522
+      frequency: monthly
+      units: index
+    - series_id: UK_RETAIL_PRICES
+      series_name: UK Retail Price Index (ONS)
+      dataset_id: rpi
+      timeseries_id: chaw
+      frequency: monthly
+      units: index
+    # Labour market
+    - series_id: UK_UNEMP_RATE
+      series_name: UK Unemployment Rate (ONS)
+      dataset_id: lms
+      timeseries_id: mgsx
+      frequency: monthly
+      units: percent
+    - series_id: UK_EMPLOY_RATE
+      series_name: UK Employment Rate (ONS)
+      dataset_id: lms
+      timeseries_id: lf24
+      frequency: quarterly
+      units: percent
+    # Production
+    - series_id: UK_IP
+      series_name: UK Industrial Production (ONS)
+      dataset_id: iop
+      timeseries_id: k22a
+      frequency: monthly
+      units: index
+    - series_id: UK_RETAIL_SALES
+      series_name: UK Retail Sales Volume (ONS)
+      dataset_id: rsa
+      timeseries_id: rsa4j
+      frequency: monthly
+      units: index
+    # House prices
+    - series_id: UK_HOUSE_PRICES
+      series_name: UK House Price Index (ONS)
+      dataset_id: hpi
+      timeseries_id: hpisa
+      frequency: monthly
+      units: index
+
+boe:
+  # BoE does not currently offer one canonical modern JSON endpoint for all series.
+  # Use direct CSV URLs from BoE's data download pages when needed.
+  series:
+    - series_id: UK_BANK_RATE
+      series_name: Bank Rate (BoE)
+      csv_url: ""
+      frequency: monthly
+      units: percent
+    - series_id: UK_GILT_10Y
+      series_name: UK 10Y Gilt Yield (BoE)
+      csv_url: ""
+      frequency: monthly
+      units: percent

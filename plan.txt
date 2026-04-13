@@ -1,0 +1,806 @@
+# Handoff document: long-only macro-driven ETF model
+
+This document is a build specification for an agentic coding AI. The goal is to implement a monthly-updated, long-only macro-driven model for allocating across sector ETFs and regional/national ETFs or investment trusts focused mainly on the UK, Europe, and the US. Macro data should come from sources that are simple to extract and update from R, prioritizing FRED and Eurostat, with a small number of supplemental sources only when necessary.[1][2][3]
+
+## Objective
+
+Build an end-to-end R pipeline that:
+
+- downloads and updates macroeconomic data monthly from simple public sources, primarily FRED and Eurostat,[2][3][1]
+- downloads price and distribution data for a predefined universe of long-only tradable vehicles,
+- constructs monthly total return series in a common base currency,
+- aligns macro data to the information actually available at each month-end,
+- produces a modeling dataset for forecasting 1-3 month forward returns,
+- fits a simple econometric factor model with latent factors and/or macro factors,
+- generates long-only portfolio weights across sector and regional/national ETFs or investment trusts,
+- produces diagnostics, logs, and export files suitable for live monthly use.
+
+## Strategy context
+
+The intended strategy is long-only. It will not short ETFs, futures, or single stocks. The output of the system should therefore be one of the following for each rebalance date:
+
+- a ranked list of eligible ETFs/investment trusts,
+- forecast returns or scores for each instrument,
+- long-only target weights subject to constraints,
+- a "cash / no-trade" outcome if expected conditions are poor.
+
+The system should support 1-month and 3-month forward forecasting targets, with monthly rebalancing.
+
+## Core principles
+
+- Prefer simple, robust, and reproducible data extraction over perfect breadth.
+- Prefer monthly frequency throughout the production pipeline.
+- Use only information that would have been available at the rebalance date; avoid look-ahead bias.
+- Keep the first version small: UK, Europe, US; broad sectors; manageable ETF universe.
+- Structure code so that new countries, sectors, and indicators can be added later.
+- Assume the user is running a small experimental sleeve, so stability, transparency, and failure handling matter more than sophistication.
+
+## Required deliverables
+
+The coding AI should create:
+
+- an R project with modular scripts and/or an R package-style layout,
+- a configuration file for tickers, macro series, countries/regions, and rebalance settings,
+- a reproducible monthly data update script,
+- a feature engineering script,
+- a modeling script,
+- a portfolio construction script,
+- a reporting script,
+- output CSV files and logs,
+- a README with setup and operating instructions.
+
+## Recommended project structure
+
+Use a structure close to this:
+
+```text
+macro-etf-model/
+  config/
+    asset_universe.yml
+    macro_series.yml
+    model.yml
+  data_raw/
+    fred/
+    eurostat/
+    prices/
+    fx/
+    distributions/
+  data_processed/
+    macro_monthly/
+    returns/
+    features/
+    modeling/
+  output/
+    forecasts/
+    weights/
+    diagnostics/
+    reports/
+  R/
+    00_utils.R
+    01_download_macro_fred.R
+    02_download_macro_eurostat.R
+    03_download_prices.R
+    04_download_fx.R
+    05_build_total_returns.R
+    06_build_macro_panel.R
+    07_build_features.R
+    08_fit_models.R
+    09_build_portfolio.R
+    10_generate_report.R
+  run_monthly.R
+  README.md
+```
+
+## Universe definition
+
+Build a long-only universe with three buckets.
+
+### Bucket A: broad US sector ETFs
+
+Include liquid US sector ETFs where possible, such as standard sector SPDR/iShares/Vanguard products. At minimum capture the following sector groups:
+
+- Technology
+- Financials
+- Industrials
+- Consumer discretionary
+- Consumer staples
+- Health care
+- Energy
+- Materials
+- Utilities
+- Communication services
+- Real estate
+
+### Bucket B: regional and national ETFs
+
+Main regional/national focus:
+
+- United Kingdom
+- Europe ex-UK or pan-Europe
+- Euro area if available
+- Germany
+- France
+- Italy
+- Spain
+- Netherlands if available
+- Switzerland if available
+- United States
+
+The exact tradable symbols depend on listing venue and broker access. Use a config file so the user can choose LSE-listed, US-listed, or UCITS alternatives.[4][5]
+
+### Bucket C: investment trusts
+
+Support optional UK-listed investment trusts as long-only instruments. The system should allow these to be added manually in the config with metadata fields:
+
+- ticker
+- ISIN
+- exchange
+- currency
+- region exposure
+- sector/theme exposure
+- benchmark
+- notes on distribution frequency
+
+## Mandatory data sources
+
+The implementation should extract data from the following sources.
+
+### 1. FRED for US macro and selected international macro/market series
+
+Use an R FRED client such as `fred`, `eFRED`, or another stable package/API wrapper appropriate for current CRAN availability.[3][6][2]
+
+Primary FRED extraction list:
+
+#### US real activity
+- `INDPRO` — Industrial Production: Total Index [monthly]
+- `UNRATE` — Unemployment Rate [monthly]
+- `PAYEMS` — All Employees: Total Nonfarm Payrolls [monthly]
+- `RSAFS` — Advance Retail Sales: Retail and Food Services [monthly]
+- `GDPC1` — Real Gross Domestic Product [quarterly]
+
+#### US inflation
+- `CPIAUCSL` — CPI All Urban Consumers: All Items [monthly]
+- `CPILFESL` — CPI All Urban Consumers: All Items Less Food and Energy [monthly]
+- `PPIACO` or a suitable PPI headline series if used [monthly]
+
+#### US policy and rates
+- `FEDFUNDS` — Effective Federal Funds Rate [monthly]
+- `TB3MS` — 3-Month Treasury Bill Secondary Market Rate [monthly]
+- `GS2` — 2-Year Treasury Constant Maturity Rate [monthly]
+- `GS10` — 10-Year Treasury Constant Maturity Rate [monthly]
+
+#### US credit / financial conditions
+- `BAA` — Moody's Seasoned Baa Corporate Bond Yield [monthly]
+- `AAA` — Moody's Seasoned Aaa Corporate Bond Yield [monthly]
+- Construct `BAA_AAA_SPREAD = BAA - AAA`
+- Construct `TERM_SPREAD_US = GS10 - TB3MS`
+- Optionally include a risk sentiment proxy from FRED if a suitable broad series is available
+
+#### FX from FRED where available
+The system should attempt to source major FX series from FRED where practical. Target pairs needed for GBP base-currency conversion:
+- GBP/USD
+- GBP/EUR
+- EUR/USD
+
+The coding AI should confirm active FRED series codes programmatically because FRED FX naming conventions vary across pairs and providers.[7][2]
+
+#### UK/Europe series available through FRED
+The coding AI should also search FRED for UK and euro-area macro series that duplicate or supplement Eurostat/ECB data, but should prefer Eurostat for European consistency. This search step should be automated and recorded in config rather than hardcoded blindly.[2][7]
+
+### 2. Eurostat for European and selected UK-compatible macro panel work
+
+Use the CRAN `eurostat` package as the main interface.[8][9][1]
+
+Primary Eurostat extraction families:
+
+#### Real activity
+- Industrial production index by country and aggregate area
+- GDP volume or chain-linked volume indices by country and aggregate area [quarterly]
+- Unemployment rate by country and aggregate area [monthly]
+- Retail sales volume index where available [monthly]
+
+#### Inflation
+- HICP headline inflation by country and Euro area [monthly]
+- Core HICP if accessible and stable in Eurostat API [monthly]
+- PPI / producer prices if desired and easy to maintain [monthly]
+
+#### Sentiment / survey indicators
+If available through Eurostat and easy to keep stable:
+- Economic Sentiment Indicator or similar confidence series
+- Industrial confidence
+- Consumer confidence
+
+If not stable or simple in Eurostat, these should be marked optional and deferred.
+
+#### Geographic coverage to extract
+At minimum:
+- Euro area aggregate
+- European Union aggregate if available
+- Germany
+- France
+- Italy
+- Spain
+- Netherlands
+- Belgium if available and useful
+
+Optional:
+- Switzerland, Sweden, Denmark, Norway if the data path is simple enough; otherwise leave for phase 2.
+
+#### UK treatment
+The UK is no longer an EU member, so Eurostat coverage may be incomplete or unsuitable for some current UK series. The coding AI should not assume Eurostat is the primary live source for UK macro. Where Eurostat is incomplete, use FRED or official UK sources as a controlled supplement.[1]
+
+### 3. Official UK macro sources as controlled supplements
+
+If UK coverage is incomplete via FRED, supplement with one or more of the following official sources:
+
+- ONS for UK CPI, unemployment/labour market, GDP, retail sales, industrial production
+- Bank of England database/API for Bank Rate and gilt yields
+
+These are allowed because the user asked to prioritize simple R-updateable sources such as FRED and Eurostat, not to use them exclusively. UK macro is important enough to justify one official supplement.
+
+The coding AI should implement UK supplemental series only if necessary to avoid fragile proxies.
+
+### 4. ETF / investment trust prices
+
+Macro sources do not provide ETF prices. Use a simple price source accessible from R. Preferred order:
+
+1. `yfinance` via `reticulate` or an R wrapper if stable in the environment
+2. `quantmod::getSymbols()` with Yahoo Finance if stable enough
+3. Stooq or another simple public source as fallback
+4. Broker export ingestion as optional manual fallback
+
+For every instrument in the trading universe, extract:
+
+- adjusted close if reliable,
+- close,
+- open/high/low if available,
+- volume if available,
+- date,
+- currency,
+- exchange metadata if accessible.
+
+If adjusted close is not trustworthy across all listings, store raw prices plus a separate distribution history and build total returns manually.
+
+### 5. Distribution / dividend data
+
+Because the strategy uses ETFs and investment trusts, total returns matter. The system must capture distributions if adjusted close is unreliable.
+
+Preferred order:
+
+1. use adjusted close when quality is acceptable and validated,
+2. otherwise ingest distributions/dividends from a simple source,
+3. for investment trusts, allow manual CSV augmentation if automated dividend history is inconsistent.
+
+The system should preserve both price return and total return series.
+
+### 6. FX data
+
+All returns should be computable in local currency and in a base reporting currency, preferably GBP because the user is UK-based.
+
+Required FX series:
+- GBP/USD
+- GBP/EUR
+- EUR/USD
+
+Optional if the universe expands:
+- GBP/CHF
+- GBP/SEK
+- GBP/DKK
+
+If direct GBP crosses are unavailable, construct them from USD or EUR triangular relationships.
+
+### 7. Benchmark and control series
+
+Extract broad benchmark proxies for diagnostics and portfolio-relative analysis:
+
+- US broad equity ETF benchmark
+- Europe broad equity ETF benchmark
+- UK broad equity ETF benchmark
+- optional global equity benchmark
+- optional cash proxy / short-duration Treasury or SONIA-linked proxy depending on data access
+
+## Detailed data inventory to collect
+
+The coding AI should create and maintain the following datasets.
+
+### Dataset A: `asset_master`
+
+One row per tradable instrument.
+
+Required columns:
+- `asset_id`
+- `ticker`
+- `name`
+- `isin`
+- `exchange`
+- `vehicle_type` (`etf` or `investment_trust`)
+- `listing_currency`
+- `base_region` (`US`, `UK`, `EUROPE`, `GERMANY`, etc.)
+- `base_country`
+- `sector`
+- `broad_bucket` (`sector`, `country`, `region`, `trust`)
+- `benchmark_symbol`
+- `hedged_flag`
+- `active_flag`
+- `start_date`
+- `end_date`
+- `notes`
+
+### Dataset B: `asset_prices_daily`
+
+Required columns:
+- `date`
+- `asset_id`
+- `ticker`
+- `open`
+- `high`
+- `low`
+- `close`
+- `adjusted_close`
+- `volume`
+- `source`
+- `download_timestamp`
+
+### Dataset C: `asset_distributions`
+
+Required columns:
+- `ex_date`
+- `pay_date`
+- `asset_id`
+- `ticker`
+- `distribution_amount`
+- `distribution_currency`
+- `distribution_type`
+- `source`
+- `download_timestamp`
+
+### Dataset D: `asset_returns_monthly`
+
+Required columns:
+- `month_end`
+- `asset_id`
+- `ticker`
+- `local_total_return_1m`
+- `gbp_total_return_1m`
+- `usd_total_return_1m`
+- `eur_total_return_1m`
+- `price_return_1m`
+- `realized_vol_3m`
+- `momentum_3m`
+- `momentum_6m`
+- `momentum_12m`
+- `eligible_flag`
+
+### Dataset E: `fx_daily` and `fx_monthly`
+
+Required columns:
+- `date` or `month_end`
+- `pair`
+- `rate`
+- `source`
+- `download_timestamp`
+
+### Dataset F: `macro_raw_fred`
+
+Required columns:
+- `date`
+- `series_id`
+- `series_name`
+- `value`
+- `frequency`
+- `units`
+- `source` (`fred`)
+- `download_timestamp`
+
+### Dataset G: `macro_raw_eurostat`
+
+Required columns:
+- `date`
+- `geo`
+- `geo_name`
+- `dataset_id`
+- `series_name`
+- `value`
+- `frequency`
+- `units`
+- `source` (`eurostat`)
+- `download_timestamp`
+
+### Dataset H: `macro_monthly_panel`
+
+This is the main modeling macro panel, standardized to month-end and region.
+
+Required columns:
+- `month_end`
+- `region_key`
+- `ip_level`
+- `ip_yoy`
+- `ip_3m_annualized`
+- `gdp_level`
+- `gdp_yoy`
+- `unemployment_rate`
+- `unemployment_3m_change`
+- `headline_cpi_yoy`
+- `core_cpi_yoy`
+- `policy_rate`
+- `short_rate`
+- `long_rate_10y`
+- `term_spread`
+- `credit_spread`
+- `retail_sales_yoy`
+- `sentiment_index`
+- `macro_missing_flag`
+
+### Dataset I: `modeling_panel`
+
+One row per asset-month.
+
+Required columns:
+- `month_end`
+- `asset_id`
+- `ticker`
+- `region_key`
+- `sector`
+- `broad_bucket`
+- `ret_fwd_1m`
+- `ret_fwd_3m`
+- all contemporaneously available macro features for that asset's region
+- optional global macro features
+- optional price-based features
+- factor scores / latent factors once estimated
+- training_sample_flag
+- validation_sample_flag
+- test_sample_flag
+
+## Region mapping rules
+
+Every asset must be assigned to a macro region key. Use a simple initial mapping:
+
+- US sector ETFs -> `US`
+- UK country ETF / UK trust -> `UK`
+- Europe broad ETFs -> `EURO_AREA` or `EUROPE` depending on benchmark exposure
+- Germany ETF -> `DE`
+- France ETF -> `FR`
+- Italy ETF -> `IT`
+- Spain ETF -> `ES`
+- Pan-European sector ETF -> `EUROPE`
+
+The config file must store this mapping explicitly. Do not infer it from ticker names.
+
+## Frequency and timestamp rules
+
+### Trading frequency
+- Rebalance monthly on the last trading day of the month.
+- Generate weights after all chosen data for the month is considered available under the release-lag rules.
+
+### Modeling targets
+- `ret_fwd_1m`: total return from next month-end to next month-end
+- `ret_fwd_3m`: compounded total return over the next three month-ends
+
+### Macro sampling
+- Store raw release dates if feasible.
+- If raw release dates are not available, apply conservative lag rules.
+
+## Conservative lag rules to avoid look-ahead bias
+
+Implement these defaults unless exact release calendars are available:
+
+- Monthly macro data released during month `t+1` should only become usable for decisions at the end of month `t+1`.
+- Quarterly GDP for quarter `q` should only be used starting from the month after a plausible release date.
+- Interest-rate series and market yields can be used through current month-end because they are market-observed.
+- Inflation, unemployment, industrial production, and retail sales should be lagged by at least one full month in version 1 if exact release timing is not modeled.
+
+The coding AI should document every lag assumption in config.
+
+## Feature engineering requirements
+
+Build simple, interpretable monthly features.
+
+### Level and growth features
+For each core macro series, create as relevant:
+- level
+- month-over-month change
+- year-over-year change
+- 3-month annualized growth/change
+- z-score over trailing 36 months if enough history exists
+
+### Derived macro spreads
+Create at minimum:
+- `term_spread = long_rate_10y - short_rate`
+- `credit_spread = baa - aaa` or analogous spread
+- `real_policy_proxy = policy_rate - headline_cpi_yoy`
+
+### Price-based controls
+Create at minimum:
+- trailing 3-month return
+- trailing 6-month return
+- trailing 12-month return
+- trailing 3-month realized volatility
+- drawdown from 12-month high if easy to compute
+
+## Modeling requirements
+
+The first production version should support two model families.
+
+### Model family 1: simple observable macro model
+
+For each asset or grouped bucket, allow a predictive regression of forward returns on lagged macro features and optional price controls.
+
+Possible form:
+
+- pooled panel regression with asset fixed effects optional,
+- region-specific regression,
+- sector-specific regression if enough data.
+
+### Model family 2: latent factor + state-dependent beta model
+
+Implement the simple two-step version discussed earlier:
+
+1. estimate latent factors from the return panel using a dynamic factor model approach such as `sparseDFM`,[10][11]
+2. estimate state-dependent exposures or regime-dependent relationships using a simple switching framework such as `MSwM` where practical.[12][13]
+
+This should be treated as experimental. The pipeline must allow the user to switch it off and fall back to simpler models.
+
+## Portfolio construction requirements
+
+This is a long-only strategy. No shorts.
+
+### Mandatory constraints
+- no negative weights,
+- sum of weights <= 1,
+- allow residual cash,
+- per-position max weight configurable, default 15%,
+- minimum position threshold configurable, default 3%,
+- max number of holdings configurable, default 8 to 12,
+- optional bucket caps, e.g. max 50% in sector ETFs and max 50% in country/regional ETFs,
+- optional region caps, e.g. max 40% US, max 40% Europe ex-UK, max 30% UK,
+- optional sector diversification cap.
+
+### Basic portfolio logic
+Implement at least two portfolio construction modes:
+
+1. rank-and-select:
+   - rank assets by forecast return or score,
+   - buy top `N` eligible assets,
+   - equal weight or score-proportional weight,
+   - leave unused capital in cash.
+
+2. constrained optimizer lite:
+   - maximize expected score subject to long-only and diversification constraints,
+   - use simple covariance estimate if needed,
+   - avoid heavy optimizer complexity in version 1.
+
+## Eligibility and filters
+
+At each rebalance date, mark an asset ineligible if:
+
+- insufficient return history,
+- missing essential macro mapping,
+- stale price data,
+- extreme illiquidity if volume/liquidity filters are used,
+- missing FX conversion where needed,
+- corporate action issues or suspicious data jumps.
+
+## Reporting outputs
+
+For every rebalance date, export:
+
+- `forecasts_YYYY_MM.csv`
+- `weights_YYYY_MM.csv`
+- `eligibility_YYYY_MM.csv`
+- `feature_snapshot_YYYY_MM.csv`
+- `diagnostics_YYYY_MM.json`
+- a human-readable markdown or HTML report summarizing the month.
+
+The monthly report should show:
+
+- top signals by asset,
+- macro state by region,
+- changes versus prior month,
+- resulting target weights,
+- data quality warnings,
+- model diagnostics and any failed checks.
+
+## Required validation and diagnostics
+
+The coding AI must implement these checks.
+
+### Data integrity checks
+- no duplicate asset-date rows,
+- no duplicate macro series-date-region rows,
+- no impossible negative price values,
+- FX continuity checks,
+- distribution amounts within reasonable bounds,
+- detect missing month-end rows.
+
+### Modeling diagnostics
+- sample size by model,
+- feature missingness summary,
+- coefficient stability over rolling windows where applicable,
+- forecast dispersion summary,
+- realized-versus-forecast hit-rate tracking,
+- turnover estimate,
+- drawdown and volatility of backtest outputs.
+
+### Live deployment guardrails
+- if data update fails for a critical series, either fall back to last valid value with a warning or skip trading for that sleeve,
+- if more than a configured fraction of the universe is ineligible, do not rebalance automatically,
+- if the model output is degenerate, fall back to previous weights or cash according to config.
+
+## Specific implementation instructions for R
+
+### Packages to consider
+For macro extraction:
+- `eurostat` for Eurostat,[9][1]
+- `fred`, `eFRED`, or similar FRED client.[6][3]
+
+For wrangling:
+- `data.table` or `dplyr`
+- `lubridate`
+- `tidyr`
+- `purrr`
+- `yaml`
+- `jsonlite`
+
+For modeling:
+- `fixest` or `lm`
+- `glmnet` if regularization is added later
+- `sparseDFM` for dynamic factor extraction,[11][10]
+- `MSwM` for Markov-switching regression where used.[13][12]
+
+For prices:
+- `quantmod`
+- `xts`
+- `PerformanceAnalytics`
+- optional `reticulate` bridge if Yahoo/stable data access requires Python
+
+For reporting:
+- `rmarkdown`
+- `gt`
+- `knitr`
+- `ggplot2`
+
+### Coding standards
+- all source downloads must be wrapped in retry logic,
+- every download script must cache raw data to disk,
+- every processed table must be reproducible from raw inputs,
+- all configs must be externalized,
+- all timestamps should be stored in UTC where practical,
+- all date columns should be normalized explicitly.
+
+## Sequence of work for the coding AI
+
+### Phase 1: setup and config
+1. initialize project structure,
+2. create config templates,
+3. create `asset_master` from a manually curated initial list,
+4. create macro series config with exact source IDs.
+
+### Phase 2: data ingestion
+1. implement FRED downloader,
+2. implement Eurostat downloader,
+3. implement UK supplement loader if needed,
+4. implement ETF/investment trust price downloader,
+5. implement distribution and FX downloaders.
+
+### Phase 3: data standardization
+1. convert all time series to standardized date formats,
+2. build month-end calendar,
+3. construct monthly total returns,
+4. convert returns to GBP base currency,
+5. build region-level macro panel.
+
+### Phase 4: feature engineering and targets
+1. create lagged macro features,
+2. create derived spreads and growth rates,
+3. create forward return targets,
+4. assemble asset-month modeling panel.
+
+### Phase 5: modeling
+1. implement baseline observable macro model,
+2. implement optional latent factor model,
+3. implement evaluation framework,
+4. save trained objects and diagnostics.
+
+### Phase 6: portfolio logic
+1. implement eligibility filters,
+2. implement rank-and-select long-only portfolio,
+3. implement constrained weighting,
+4. export monthly outputs.
+
+### Phase 7: reporting and operations
+1. build monthly report,
+2. write README with run instructions,
+3. add a single entry script `run_monthly.R`,
+4. ensure idempotent reruns.
+
+## Initial list of macro series to extract
+
+The coding AI should begin with this compact initial macro set.
+
+### US
+- Industrial production
+- Unemployment rate
+- Nonfarm payrolls
+- CPI headline
+- CPI core
+- Fed funds rate
+- 3-month Treasury bill rate
+- 10-year Treasury yield
+- BAA corporate yield
+- AAA corporate yield
+- Retail sales
+- Real GDP
+
+### Euro area
+- Industrial production
+- Unemployment rate
+- HICP headline
+- policy / short rate from ECB/FRED if not in Eurostat
+- 10-year benchmark yield proxy if simple to obtain
+- GDP volume index
+- retail sales volume
+- confidence/sentiment if stable
+
+### UK
+- Industrial production
+- Unemployment rate
+- CPI headline
+- Bank Rate
+- 10-year gilt yield
+- GDP index or quarterly GDP
+- retail sales volume
+
+### Country-level Europe where applicable
+- Germany: industrial production, unemployment, HICP, retail sales, GDP
+- France: industrial production, unemployment, HICP, retail sales, GDP
+- Italy: industrial production, unemployment, HICP, retail sales, GDP
+- Spain: industrial production, unemployment, HICP, retail sales, GDP
+
+## Initial tradable universe guidance
+
+The coding AI should not hardcode one vendor's tickers as universal truth. Instead it should create a starter config with placeholders and a few examples for each category.
+
+Examples of categories to populate:
+- US sector ETFs,
+- broad Europe ETF,
+- UK ETF,
+- Germany ETF,
+- France ETF,
+- Italy ETF,
+- Spain ETF,
+- Euro area ETF,
+- optional UK-listed investment trusts with regional or sector tilts.
+
+The user should be able to edit the config to match broker-accessible symbols.
+
+## Backtesting requirements
+
+Implement a basic walk-forward monthly backtest with:
+
+- expanding or rolling training window,
+- out-of-sample forecasts,
+- realistic lagged features,
+- turnover calculation,
+- simple cost assumptions,
+- equity curve and drawdown statistics,
+- comparison against naive benchmarks such as equal weight and broad market ETF hold.[14][15][16][17]
+
+Sources
+[1] [PDF] Package 'eurostat' - CRAN https://cran.r-project.org/web/packages/eurostat/eurostat.pdf
+[2] Leveraging R for powerful data analysis - FRED Blog https://fredblog.stlouisfed.org/2024/12/leveraging-r-for-powerful-data-analysis/
+[3] Fetching Data from FRED - CRAN https://cran.r-project.org/web/packages/eFRED/vignettes/FetchingDataFromFRED.html
+[4] The Best Country ETFs (2026) - justETF https://www.justetf.com/uk/market-overview/the-best-country-etfs.html
+[5] Country ETF and ETN Data | International Funds - Seeking Alpha https://seekingalpha.com/etfs-and-funds/etf-tables/countries
+[6] charlescoverdale/fred: R package for accessing and ... - GitHub https://github.com/charlescoverdale/fred
+[7] FRED | 2024 Cybersyn Product Documentation https://docs.cybersyn.com/public-domain-sources/fred
+[8] eurostat – R Functions and Packages for Political Science Analysis https://rforpoliticalscience.com/tag/eurostat/
+[9] eurostat/eurostatRTool: A tool with a robust and flexible ... - GitHub https://github.com/eurostat/eurostatRTool
+[10] [PDF] sparseDFM: An R Package to Estimate Dynamic Factor Models with ... https://arxiv.org/pdf/2303.14125.pdf
+[11] [PDF] sparseDFM: Estimate Dynamic Factor Models with Sparse Loadings https://cran.r-project.org/web/packages/sparseDFM/sparseDFM.pdf
+[12] Understanding Hamilton Regime Switching Model using R package https://www.r-bloggers.com/2022/02/understanding-hamilton-regime-switching-model-using-r-package/
+[13] Package MSwM - Fitting Markov Switching Models - CRAN - R Project https://cran.r-project.org/package=MSwM
+[14] Trade implementation - Implementation shortfall and arrival price https://www.pastpaperhero.com/resources/cfa-level3-trade-implementation-implementation-shortfall-and-arrival-price
+[15] Tradable Risk Factors for Institutional and Retail Investors https://academic.oup.com/rof/article/29/1/103/7755053
+[16] What Is Implementation Shortfall? Key Insights and Example https://www.investopedia.com/terms/i/implementation-shortfall.asp
+[17] Implementation Shortfall Explained - AnalystPrep https://analystprep.com/study-notes/cfa-level-iii/implementation-shortfall/

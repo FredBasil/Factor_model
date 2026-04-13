@@ -1,0 +1,43 @@
+asset_id,ticker,name,isin,exchange,vehicle_type,listing_currency,base_region,base_country,sector,broad_bucket,benchmark_symbol,hedged_flag,active_flag,start_date,end_date,notes,ticker_yahoo
+XLK_US,XLK,Technology Select Sector SPDR,US81369Y8030,NYSEARCA,etf,USD,US,US,Technology,sector,SPY,FALSE,TRUE,1998-12-16,,US sector ETF,XLK
+XLF_US,XLF,Financial Select Sector SPDR,US81369Y6059,NYSEARCA,etf,USD,US,US,Financials,sector,SPY,FALSE,TRUE,1998-12-16,,US sector ETF,XLF
+XLI_US,XLI,Industrial Select Sector SPDR,US81369Y7040,NYSEARCA,etf,USD,US,US,Industrials,sector,SPY,FALSE,TRUE,1998-12-16,,US sector ETF,XLI
+XLY_US,XLY,Consumer Discretionary Select Sector SPDR,US81369Y4070,NYSEARCA,etf,USD,US,US,Consumer Discretionary,sector,SPY,FALSE,TRUE,1998-12-16,,US sector ETF,XLY
+XLP_US,XLP,Consumer Staples Select Sector SPDR,US81369Y3080,NYSEARCA,etf,USD,US,US,Consumer Staples,sector,SPY,FALSE,TRUE,1998-12-16,,US sector ETF,XLP
+XLV_US,XLV,Health Care Select Sector SPDR,US81369Y2090,NYSEARCA,etf,USD,US,US,Health Care,sector,SPY,FALSE,TRUE,1998-12-16,,US sector ETF,XLV
+XLE_US,XLE,Energy Select Sector SPDR,US81369Y5069,NYSEARCA,etf,USD,US,US,Energy,sector,SPY,FALSE,TRUE,1998-12-16,,US sector ETF,XLE
+XLB_US,XLB,Materials Select Sector SPDR,US81369Y1001,NYSEARCA,etf,USD,US,US,Materials,sector,SPY,FALSE,TRUE,1998-12-16,,US sector ETF,XLB
+XLU_US,XLU,Utilities Select Sector SPDR,US81369Y8865,NYSEARCA,etf,USD,US,US,Utilities,sector,SPY,FALSE,TRUE,1998-12-16,,US sector ETF,XLU
+XLC_US,XLC,Communication Services Select Sector SPDR,US81369Y8600,NYSEARCA,etf,USD,US,US,Communication Services,sector,SPY,FALSE,TRUE,2018-06-18,,US sector ETF,XLC
+XLRE_US,XLRE,Real Estate Select Sector SPDR,US81369Y8600,NYSEARCA,etf,USD,US,US,Real Estate,sector,SPY,FALSE,TRUE,2015-10-07,,US sector ETF,XLRE
+EWU_UK,EWU,iShares MSCI United Kingdom ETF,US4642866997,NYSEARCA,etf,USD,UK,GB,Broad Equity,country,EWU,FALSE,TRUE,1996-03-18,,UK country exposure,EWU
+VGK_EU,VGK,Vanguard FTSE Europe ETF,US9220428745,NYSEARCA,etf,USD,EUROPE,EU,Broad Equity,region,VGK,FALSE,TRUE,2005-03-10,,Europe regional exposure,VGK
+EWG_DE,EWG,iShares MSCI Germany ETF,US4642868068,NYSEARCA,etf,USD,EUROPE,DE,Broad Equity,country,EWG,FALSE,TRUE,1996-03-18,,Germany country exposure,EWG
+EWQ_FR,EWQ,iShares MSCI France ETF,US4642867078,NYSEARCA,etf,USD,EUROPE,FR,Broad Equity,country,EWQ,FALSE,TRUE,1996-03-18,,France country exposure,EWQ
+EWI_IT,EWI,iShares MSCI Italy ETF,US4642867318,NYSEARCA,etf,USD,EUROPE,IT,Broad Equity,country,EWI,FALSE,TRUE,1996-03-18,,Italy country exposure,EWI
+EWP_ES,EWP,iShares MSCI Spain ETF,US4642867649,NYSEARCA,etf,USD,EUROPE,ES,Broad Equity,country,EWP,FALSE,TRUE,1996-03-18,,Spain country exposure,EWP
+EWN_NL,EWN,iShares MSCI Netherlands ETF,US4642867565,NYSEARCA,etf,USD,EUROPE,NL,Broad Equity,country,EWN,FALSE,TRUE,1996-03-18,,Netherlands country exposure,EWN
+EWL_CH,EWL,iShares MSCI Switzerland ETF,US4642867490,NYSEARCA,etf,USD,EUROPE,CH,Broad Equity,country,EWL,FALSE,TRUE,1996-03-18,,Switzerland country exposure,EWL
+VB_US,VB,Vanguard Small-Cap ETF,US9220428379,NYSEARCA,etf,USD,US,US,Multi-Cap,sector,VB,FALSE,TRUE,2004-01-26,,US small-cap equity diversification,VB
+VO_US,VO,Vanguard Mid-Cap ETF,US9220428262,NYSEARCA,etf,USD,US,US,Multi-Cap,sector,VO,FALSE,TRUE,2004-01-26,,US mid-cap equity diversification,VO
+QQQ_US,QQQ,Invesco QQQ Trust,US4332591092,NYSEARCA,etf,USD,US,US,Technology,sector,QQQ,FALSE,TRUE,1999-03-10,,Nasdaq 100 tech-heavy index,QQQ
+SCHD_US,SCHD,Schwab US Dividend Equity ETF,US8085247628,NYSEARCA,etf,USD,US,US,Multi-Sector Dividend,sector,SCHD,FALSE,TRUE,2011-10-20,,US dividend-focused strategy,SCHD
+TLT_US,TLT,iShares 20+ Year Treasury Bond ETF,US4642863926,NYSEARCA,etf,USD,US,US,Fixed Income,sector,TLT,FALSE,TRUE,2002-07-22,,Long-duration US bond exposure,TLT
+LQD_US,LQD,iShares Investment Grade Corporate Bond ETF,US46434G6997,NYSEARCA,etf,USD,US,US,Fixed Income,sector,LQD,FALSE,TRUE,2002-07-22,,Investment grade corporate bonds,LQD
+VNQ_US,VNQ,Vanguard Real Estate ETF,US9229083632,NYSEARCA,etf,USD,US,US,Real Estate,sector,VNQ,FALSE,TRUE,2004-01-22,,Broader REIT exposure beyond XLRE sector,VNQ
+VGT_US,VGT,Vanguard Information Technology ETF,US9220428371,NYSEARCA,etf,USD,US,US,Technology,sector,VGT,FALSE,TRUE,2004-01-26,,Broader tech exposure alternative to XLK/QQQ,VGT
+VHT_US,VHT,Vanguard Healthcare ETF,US9220428355,NYSEARCA,etf,USD,US,US,Health Care,sector,VHT,FALSE,TRUE,2004-01-26,,Broader healthcare exposure alternative to XLV,VHT
+PBW_US,PBW,Invesco Global Clean Energy ETF,US46090E7037,NYSEARCA,etf,USD,GLOBAL,US,Energy,sector,PBW,FALSE,TRUE,2005-06-28,,Clean energy and renewable transition,PBW
+ICLN_US,ICLN,iShares Global Clean Energy ETF,US4642863863,NYSEARCA,etf,USD,GLOBAL,US,Energy,sector,ICLN,FALSE,TRUE,2008-06-25,,Global clean energy diversification,ICLN
+XLNX_US,XLNX,Vanguard Consumer Staples ETF,US9220428306,NYSEARCA,etf,USD,US,US,Consumer Staples,sector,XLP,FALSE,TRUE,2004-01-26,,Defensive consumer staples alternative to XLP,XLNX
+VDC_US,VDC,Vanguard Consumer Discretionary ETF,US9220428298,NYSEARCA,etf,USD,US,US,Consumer Discretionary,sector,VDC,FALSE,TRUE,2004-01-26,,Cyclical consumer discretionary alternative to XLY,VDC
+VFV_US,VFV,Vanguard Financial ETF,US9220428314,NYSEARCA,etf,USD,US,US,Financials,sector,VFV,FALSE,TRUE,2004-01-26,,Broader financials exposure alternative to XLF,VFV
+VGM_US,VGM,Vanguard Materials ETF,US9220428330,NYSEARCA,etf,USD,US,US,Materials,sector,VGM,FALSE,TRUE,2004-01-26,,Broader materials exposure alternative to XLB,VGM
+VIS_US,VIS,Vanguard Industrials ETF,US9220428322,NYSEARCA,etf,USD,US,US,Industrials,sector,VIS,FALSE,TRUE,2004-01-26,,Broader industrials exposure alternative to XLI,VIS
+EWJ_JP,EWJ,iShares MSCI Japan ETF,US4642863851,NYSEARCA,etf,USD,ASIA_PAC,JP,Broad Equity,country,EWJ,FALSE,TRUE,1996-03-18,,Japan country exposure,EWJ
+EWC_CA,EWC,iShares MSCI Canada ETF,US4642863777,NYSEARCA,etf,USD,NORTH_AMERICA,CA,Broad Equity,country,EWC,FALSE,TRUE,1996-03-18,,Canada country exposure,EWC
+EEM_EM,EEM,iShares MSCI Emerging Markets ETF,US4642863844,NYSEARCA,etf,USD,EMERGING,EM,Broad Equity,region,EEM,FALSE,TRUE,2003-07-21,,Emerging markets broad exposure,EEM
+BNKR_UK,BNKR,Bankers Investment Trust,GB0005465119,LSE,investment_trust,GBP,UK,GB,Global Equity,trust,MSCI World,FALSE,TRUE,1888-01-01,,Long-established global equity trust,BNKR.L
+BEMU_UK,BEMU,British Empire Trust,GB0000044886,LSE,investment_trust,GBP,GLOBAL,GB,Global Equity,trust,MSCI World,FALSE,TRUE,1909-01-01,,Historic global diversified trust,BEMU.L
+FCIT_UK,FCIT,F&C Investment Trust,GB0003466074,LSE,investment_trust,GBP,UK,GB,Global Equity,trust,VWRL.L,FALSE,TRUE,2000-01-01,,Optional investment trust sleeve,FCIT.L
+CGT_UK,CGT,Capital Gearing Trust,GB0006703138,LSE,investment_trust,GBP,UK,GB,Absolute Return,trust,LIBOR+,FALSE,TRUE,1999-01-01,,Capital preservation and growth trust,CGT.L

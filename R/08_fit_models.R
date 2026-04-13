@@ -119,11 +119,14 @@ fit_kalman_global <- function(train_returns, k_target, min_obs_asset, maxit) {
   m <- ncol(y_std)
   k <- prep$k_use
 
-  z_arr_init <- array(unname(as.matrix(prep$z_init)), dim = c(m, k, 1))
+  z_init_mat <- unname(as.matrix(prep$z_init))
+  storage.mode(z_init_mat) <- "double"
+
+  z_arr_init <- array(z_init_mat, dim = c(m, k, 1))
   t_arr_init <- array(diag(0.35, k), dim = c(k, k, 1))
   r_arr_init <- array(diag(k), dim = c(k, k, 1))
   q_arr_init <- array(diag(0.05, k), dim = c(k, k, 1))
-  h_arr_init <- array(diag(prep$idio_var, m), dim = c(m, m, 1))
+  h_arr_init <- array(diag(prep$idio_var), dim = c(m, m, 1))
 
   storage.mode(z_arr_init) <- "double"
   storage.mode(t_arr_init) <- "double"
@@ -131,29 +134,63 @@ fit_kalman_global <- function(train_returns, k_target, min_obs_asset, maxit) {
   storage.mode(q_arr_init) <- "double"
   storage.mode(h_arr_init) <- "double"
 
-  model <- KFAS::SSModel(
-    y_std ~ -1 + KFAS::SSMcustom(
-      Z = z_arr_init,
-      T = t_arr_init,
-      R = r_arr_init,
-      Q = q_arr_init,
-      a1 = rep(0, k),
-      P1 = diag(2, k),
-      n = nrow(y_std)
+  log_message(sprintf(
+    "Kalman fit: n_obs=%d, m_assets=%d, k_factors=%d",
+    nrow(y_std), m, k
+  ))
+
+  model <- tryCatch(
+    KFAS::SSModel(
+      y_std ~ -1 + KFAS::SSMcustom(
+        Z = z_arr_init,
+        T = t_arr_init,
+        R = r_arr_init,
+        Q = q_arr_init,
+        a1 = rep(0, k),
+        P1 = diag(2, k),
+        P1inf = matrix(0, k, k)
+      ),
+      H = h_arr_init
     ),
-    H = h_arr_init
+    error = function(e) {
+      log_message(sprintf("SSModel construction failed: %s", conditionMessage(e)))
+      log_message(sprintf(
+        "  Matrix dims — Z: %s, T: %s, R: %s, Q: %s, H: %s, a1 len: %d, P1: %s",
+        paste(dim(z_arr_init), collapse = "x"),
+        paste(dim(t_arr_init), collapse = "x"),
+        paste(dim(r_arr_init), collapse = "x"),
+        paste(dim(q_arr_init), collapse = "x"),
+        paste(dim(h_arr_init), collapse = "x"),
+        k,
+        paste(dim(diag(2, k)), collapse = "x")
+      ))
+      NULL
+    }
   )
 
+  if (is.null(model)) {
+    return(NULL)
+  }
+
+  idio_var_local <- prep$idio_var
+  z_init_local   <- z_init_mat
+
   update_fn <- function(pars, model_obj) {
-    phi <- tanh(pars[seq_len(k)])
-    q <- exp(pars[k + seq_len(k)])
+    phi     <- tanh(pars[seq_len(k)])
+    q_diag  <- exp(pars[k + seq_len(k)])
     h_scale <- exp(pars[2 * k + 1])
     z_scale <- exp(pars[(2 * k + 1) + seq_len(k)])
 
-    model_obj$T[, , 1] <- diag(phi, k)
-    model_obj$Q[, , 1] <- diag(pmax(q, 1e-8), k)
-    model_obj$Z[, , 1] <- sweep(prep$z_init, 2, z_scale, "*")
-    model_obj$H[, , 1] <- diag(pmax(prep$idio_var * h_scale, 1e-8), m)
+    T_new <- diag(phi, k)
+    Q_new <- diag(pmax(q_diag, 1e-8), k)
+    Z_new <- sweep(z_init_local, 2, z_scale, "*")
+    H_new <- diag(pmax(idio_var_local * h_scale, 1e-8))
+
+    model_obj$T[] <- T_new
+    model_obj$Q[] <- Q_new
+    model_obj$Z[] <- Z_new
+    model_obj$H[] <- H_new
+
     model_obj
   }
 
@@ -172,7 +209,10 @@ fit_kalman_global <- function(train_returns, k_target, min_obs_asset, maxit) {
       method = "BFGS",
       control = list(maxit = maxit, reltol = 1e-8)
     ),
-    error = function(e) NULL
+    error = function(e) {
+      log_message(sprintf("fitSSM failed: %s", conditionMessage(e)))
+      NULL
+    }
   )
 
   if (is.null(fit)) {
@@ -181,7 +221,10 @@ fit_kalman_global <- function(train_returns, k_target, min_obs_asset, maxit) {
 
   kfs <- tryCatch(
     KFAS::KFS(fit$model, filtering = "state", smoothing = "none"),
-    error = function(e) NULL
+    error = function(e) {
+      log_message(sprintf("KFS failed: %s", conditionMessage(e)))
+      NULL
+    }
   )
   if (is.null(kfs)) {
     return(NULL)
@@ -189,12 +232,17 @@ fit_kalman_global <- function(train_returns, k_target, min_obs_asset, maxit) {
 
   last_t <- nrow(y_std)
   a_t <- matrix(kfs$att[last_t, ], ncol = 1)
-  p_t <- kfs$Ptt[, , last_t]
+  p_t <- as.matrix(kfs$Ptt[, , last_t])
 
-  t_mat <- fit$model$T[, , 1]
-  q_mat <- fit$model$Q[, , 1]
-  z_mat <- fit$model$Z[, , 1]
-  h_mat <- fit$model$H[, , 1]
+  t_slice <- dim(fit$model$T)[3]
+  q_slice <- dim(fit$model$Q)[3]
+  z_slice <- dim(fit$model$Z)[3]
+  h_slice <- dim(fit$model$H)[3]
+
+  t_mat <- fit$model$T[, , t_slice]
+  q_mat <- fit$model$Q[, , q_slice]
+  z_mat <- fit$model$Z[, , z_slice]
+  h_mat <- fit$model$H[, , h_slice]
 
   a_pred <- t_mat %*% a_t
   p_pred <- t_mat %*% p_t %*% t(t_mat) + q_mat
@@ -203,7 +251,7 @@ fit_kalman_global <- function(train_returns, k_target, min_obs_asset, maxit) {
   cov_std <- z_mat %*% p_pred %*% t(z_mat) + h_mat
   cov_std <- (cov_std + t(cov_std)) / 2
 
-  scale_mat <- diag(prep$sds, nrow = length(prep$sds))
+  scale_mat <- diag(prep$sds)
   mu_ret <- prep$means + prep$sds * mu_std
   cov_ret <- scale_mat %*% cov_std %*% scale_mat
   cov_ret <- as.matrix(Matrix::nearPD((cov_ret + t(cov_ret)) / 2, keepDiag = TRUE)$mat)
